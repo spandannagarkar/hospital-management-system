@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patients List</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="container">
+    <h2>Patients List</h2>
+    <table style="border: 1px solid black; width: 100%; text-align: left;">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Disease</th>
+            <th>Actions</th> <!-- Column for actions like update -->
+        </tr>
+
+        <?php
+        include '../include/db.php'; // Include database connection
+
+        // Fetch all patients from the database
+        $sql = "SELECT * FROM patient";
+        $result = $conn->query($sql);
+
+        if ($result->num_rows > 0) {
+            // Output data for each patient
+            while ($patient = $result->fetch_assoc()) {
+                echo "<tr>";
+                echo "<td>" . $patient['pat_id'] . "</td>";
+                echo "<td>" . $patient['pat_name'] . "</td>";
+                echo "<td>" . $patient['pat_age'] . "</td>";
+                echo "<td>" . $patient['disease'] . "</td>";
+                echo "<td><a href='update.php?pat_id=" . $patient['pat_id'] . "'>Update</a></td>"; // Link to update patient
+                echo "</tr>";
+            }
+        } else {
+            echo "<tr><td colspan='5'>No patients found.</td></tr>"; // Message if no patients exist
+        }
+        ?>
+    </table>
+</div>
+</body>
+</html>

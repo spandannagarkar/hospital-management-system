@@ -1,0 +1,15 @@
+<?php
+
+ include '../include/db.php';
+
+        $sql = "SELECT * FROM patient";
+        $result = $conn->query($sql);
+
+        if ($result->num_rows > 0) {
+            while($row = $result->fetch_assoc()) {
+                echo "<tr><td>".$row['pat_id']."</td><td>".$row['pat_name']."</td><td>".$row['pat_age']."</td><td>".$row['disease']."</td></tr>";
+            }
+        } else {
+            echo "<tr><td colspan='4'>No patients found</td></tr>";
+        }        
+?>

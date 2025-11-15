@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctors List</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="container">
+    <h2>Doctors List</h2>
+    <table>
+        <tr>
+            <th>Doctor ID</th>
+            <th>Doctor Name</th>
+            <th>Specialization</th>
+            <th>Actions</th>
+        </tr>
+        <!-- PHP Code to Fetch and Display Doctors -->
+        <?php
+        include '../include/db.php'; // Include database connection
+
+        // Fetch doctors from the database
+        $sql = "SELECT doc_id, doc_name, specialization FROM doctor";
+        $result = $conn->query($sql);
+
+        if ($result) {
+            if ($result->num_rows > 0) {
+                while ($row = $result->fetch_assoc()) {
+                    echo "<tr>
+                        <tr>
+                            <td><?php echo htmlspecialchars($row['doc_id']); ?></td>
+                            <td><?php echo htmlspecialchars($row['doc_name']); ?></td>
+                            <td><?php echo htmlspecialchars($row['specialization']); ?></td>
+                            <td>
+                                <a href="update1.php?doc_id=<?php echo $row['doc_id']; ?>">Update</a>
+                                <a href="delete_doctor.php?doc_id=<?php echo $row['doc_id']; ?>" 
+                                   onclick="return confirm('Are you sure?');">Delete</a>
+                            </td>
+                        </tr>
+                        
+                }
+            } else {
+                echo "<tr><td colspan='4'>No doctors found.</td></tr>";
+            }
+        } else {
+            echo "<tr><td colspan='4'>Error fetching data.</td></tr>";
+        }
+        ?>
+    </table>
+</div>
+</body>
+</html>
